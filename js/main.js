@@ -83,7 +83,7 @@
   if(reduce){prog=1}else{prog=0;requestAnimationFrame(intro)}
   var lit=document.getElementById('lit'),rail=lit.parentNode,hs=[].slice.call(document.querySelectorAll('h2'));
   function power(){
-    var top=rail.getBoundingClientRect().top+window.scrollY,y=window.scrollY+window.innerHeight*.6-top;
+    var top=rail.getBoundingClientRect().top+window.scrollY,sm=document.documentElement.scrollHeight-window.innerHeight,y=sm>0?window.scrollY/sm*rail.offsetHeight:0;
     y=Math.max(0,Math.min(y,rail.offsetHeight));lit.style.height=y+'px';
     hs.forEach(function(h){h.classList.toggle('on',h.getBoundingClientRect().top+window.scrollY-top<y)});
   }

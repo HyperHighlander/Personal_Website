@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sreejan Dahal – Electronics Engineer</title>
+<meta name="description" content="Sreejan Dahal, electrical and electronics engineer in Kathmandu. Embedded systems, PCB design and industrial machine vision.">
+<meta name="theme-color" content="#08241b">
+<meta property="og:title" content="Sreejan Dahal – Electronics Engineer">
+<meta property="og:description" content="Hardware, firmware and vision systems that let machines see and move.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sreejandahal.com.np/">
+<link rel="canonical" href="https://sreejandahal.com.np/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="probe" id="probe" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="#e3c26b" stroke-width="1.5"><circle cx="18" cy="18" r="8"/><path d="M18 1v9M18 26v9M1 18h9M26 18h9"/><circle cx="18" cy="18" r="1.6" fill="#e3c26b"/></svg></div>
+<canvas id="pcb" aria-hidden="true"></canvas>
+<header class="top"><div class="bar">
+  <a class="brand" href="#hero"><span class="led"></span>sreejandahal.com.np</a>
+  <nav aria-label="Sections"><a href="#work">work</a><a href="#more">explore</a><a href="#contact">contact</a><a href="https://github.com/HyperHighlander" target="_blank" rel="noopener">github</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="rail"><div class="rail-lit" id="lit"></div></div>
+  <section id="hero">
+    <div class="status"><span class="led"></span>Open to new roles</div>
+    <h1>Sreejan Dahal</h1>
+    <p class="pitch">I build the hardware, firmware and vision systems that let machines see and move.</p>
+    <p class="sub">Electrical and electronics engineer from Kathmandu University. Embedded systems, PCB design and industrial machine vision, from the board to the robot arm.</p>
+    <div class="btns"><a class="btn fill" href="#work">See selected work</a><a class="btn" href="#contact">Get in touch</a></div>
+
+    <figure class="chain" style="margin-left:0;margin-right:0">
+      <div class="scroll">
+      <svg viewBox="0 0 900 130" role="img" aria-label="Signal chain: 3D camera, YOLO-OBB model, RANSAC pose, TCP link, ELITE EC63 cobot">
+        <path id="line" class="wire" d="M0 65H900"/>
+        <g>
+          <rect class="box" x="0" y="30" width="148" height="70" rx="3"/><text class="t1" x="16" y="62">3D camera</text><text class="t2" x="16" y="82">depth + color</text>
+          <rect class="box" x="188" y="30" width="148" height="70" rx="3"/><text class="t1" x="204" y="62">YOLO-OBB</text><text class="t2" x="204" y="82">face + orientation</text>
+          <rect class="box" x="376" y="30" width="148" height="70" rx="3"/><text class="t1" x="392" y="62">RANSAC</text><text class="t2" x="392" y="82">3D pick pose</text>
+          <rect class="box" x="564" y="30" width="148" height="70" rx="3"/><text class="t1" x="580" y="62">TCP link</text><text class="t2" x="580" y="82">GPU server</text>
+          <rect class="box" x="752" y="30" width="148" height="70" rx="3"/><text class="t1" x="768" y="62">ELITE EC63</text><text class="t2" x="768" y="82">cobot picks</text>
+        </g>
+        <circle id="pulse" r="6" fill="#e3c26b"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#line"/></animateMotion></circle>
+      </svg>
+      </div>
+      <figcaption><b>Heatsink sorting cell</b> (client project): the robot picks the highest uncovered part first.</figcaption>
+    </figure>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="lede">Four builds I would show first. Each one gets its own write-up soon.</p>
+    <div class="grid">
+      <article class="card"><span class="award">Current highlight</span><div class="kind">Client project · Machine vision</div><h3>Robot heatsink sorter</h3><p>A 3D camera and a custom-trained YOLO model find each heatsink, its face and its stack height, so the ELITE EC63 cobot always picks the highest uncovered part first. I built the GPU inference server, the RANSAC pick-pose maths and the hand-eye calibration.</p><ul class="facts"><li>YOLO-OBB</li><li>3D camera</li><li>Mech-Vision</li><li>ELITE EC63</li></ul></article>
+            <article class="card"><div class="kind">Reverse engineering</div><h3>6-DOF arm driver board</h3><p>Traced an STM32-based driver board down to a full schematic. Next up is custom firmware written for the pin map I recovered.</p><ul class="facts"><li>STM32</li><li>Schematic extraction</li></ul></article>
+      <article class="card"><span class="award">Hult Prize KU, 1st runner-up</span><div class="kind">Environmental IoT</div><h3>BreatheBox</h3><p>An ESP-based air and water quality monitor on a custom PCB. Presented at the KUCAP conference and taken to the national Hult Prize.</p><ul class="facts"><li>ESP32</li><li>Custom PCB</li><li>Published paper</li></ul></article>
+      <article class="card"><div class="kind">Industrial vision</div><h3>2-axis 3D profiler</h3><p>Integrated a laser profiler with stepper motion for scanning, processed the data in MATLAB and built a PyQt GUI to run it and view results.</p><ul class="facts"><li>Point clouds</li><li>MATLAB</li><li>PyQt</li></ul></article>
+    </div>
+  </section>
+
+  <section id="toolbench">
+    <h2>On my bench</h2>
+    <p class="lede">What I reach for most days.</p>
+    <ul class="bench"><li>ESP32</li><li>STM32</li><li>KiCad</li><li>EasyEDA</li><li>VHDL / Xilinx FPGA</li><li>C / C++</li><li>Python</li><li>MATLAB</li><li>OpenCV</li><li>YOLO</li><li>CATIA / Onshape</li></ul>
+  </section>
+
+  <section id="more">
+    <h2>Explore more</h2>
+    <p class="lede">The front page is the short version. The details live here.</p>
+    <div class="header-pins">
+      <div class="pin"><i></i><h3>Projects</h3><p>Full write-ups, schematics and photos.</p><small>coming soon</small></div>
+      <div class="pin"><i></i><h3>Experience</h3><p>Crimson Tech, client work and education.</p><small>coming soon</small></div>
+      <div class="pin"><i></i><h3>Lab notes</h3><p>Debugging stories and design decisions.</p><small>coming soon</small></div>
+      <div class="pin"><i></i><h3>Ask my assistant</h3><p>A chatbot that answers recruiter questions.</p><small>coming soon</small></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s talk</h2>
+    <p class="lede">Hiring for embedded, hardware or vision work? Email is the fastest way to reach me.</p>
+    <div class="contact"><a class="btn fill" href="mailto:hello@sreejandahal.com.np">hello@sreejandahal.com.np</a><a class="btn" href="tel:+9779813817315">+977 9813817315</a><a class="btn" href="https://github.com/HyperHighlander" target="_blank" rel="noopener">GitHub</a><button class="btn" id="copy" type="button">Copy email</button><span class="sr" id="copied" aria-live="polite"></span></div>
+  </section>
+</div>
+<footer>Hand-built with plain HTML, CSS and JS · <a href="https://github.com/HyperHighlander" target="_blank" rel="noopener">source on GitHub</a> · Kathmandu, Nepal · <span id="npt">NPT --:--:--</span></footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

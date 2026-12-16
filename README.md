@@ -1,20 +1,21 @@
 # Sreejan Dahal – Portfolio
 
 Personal portfolio built by hand with plain HTML, CSS and JavaScript. No frameworks and no build step.
-The theme is a dark PCB: violet traces that draw themselves in, glow under the cursor, and "power on" section pads as you scroll.
+The theme is a green printed circuit board with gold traces and interactive components.
 
 ## Features
-- Canvas-drawn PCB background with seeded, reproducible traces
-- Intro animation, scroll-driven wire and pad lighting, probe-style custom cursor
+- SVG traces routed between board components on desktop
+- Board power-on, profile reveal and panel transitions that respect reduced motion
+- A pulse animation and a site-wide probe cursor for fine pointers
+- Keyboard-accessible dialogs for work, projects, skills, certifications and contact
 - Live Nepal-time clock and copy-to-clipboard email button
-- Responsive, keyboard-focus visible, respects `prefers-reduced-motion`
 
 ## Structure
 ```
 index.html        page markup
 css/style.css     theme tokens, layout, components
-js/main.js        canvas background, scroll, clock, copy, cursor
-assets/           favicon and future images
+js/main.js        trace routing, pulse, dialogs, clock, copy
+assets/           favicon and probe cursor
 404.html          custom not-found page
 CNAME             custom domain for GitHub Pages
 ```
@@ -38,3 +39,6 @@ Then open http://localhost:8000
 
 ## Customising
 Colours and fonts are CSS variables at the top of `css/style.css`. Edit the text directly in `index.html`.
+
+## How the board works
+The navigation, LED circuit, section buttons and Get in touch button connect to the main chip. `js/main.js` routes the gold SVG traces from the chip pins to each component. Click or tap anywhere on the main chip to send a pulse, or focus it and press Enter or Space. At 1000 pixels and below, the components use a compact layout without traces. Activating the chip highlights the components directly in this layout and when reduced motion is enabled.

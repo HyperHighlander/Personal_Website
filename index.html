@@ -1,94 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Sreejan Dahal – Electronics Engineer</title>
-<meta name="description" content="Sreejan Dahal, electrical and electronics engineer in Kathmandu. Embedded systems, PCB design and industrial machine vision.">
-<meta name="theme-color" content="#08241b">
-<meta property="og:title" content="Sreejan Dahal – Electronics Engineer">
-<meta property="og:description" content="Hardware, firmware and vision systems that let machines see and move.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sreejandahal.com.np/">
-<link rel="canonical" href="https://sreejandahal.com.np/">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <title>Sreejan Dahal – Electronics Engineer</title>
+  <meta name="description" content="Sreejan Dahal, electrical and electronics engineer in Kathmandu. Embedded systems, PCB design and industrial machine vision.">
+  <meta name="theme-color" content="#08241b">
+  <meta property="og:title" content="Sreejan Dahal – Electronics Engineer">
+  <meta property="og:description" content="Hardware, firmware and vision systems that let machines see and move.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sreejandahal.com.np/">
+  <link rel="canonical" href="https://sreejandahal.com.np/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="probe" id="probe" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="#e3c26b" stroke-width="1.5"><circle cx="18" cy="18" r="8"/><path d="M18 1v9M18 26v9M1 18h9M26 18h9"/><circle cx="18" cy="18" r="1.6" fill="#e3c26b"/></svg></div>
-<canvas id="pcb" aria-hidden="true"></canvas>
-<header class="top"><div class="bar">
-  <a class="brand" href="#hero"><span class="led"></span>sreejandahal.com.np</a>
-  <nav aria-label="Sections"><a href="#work">work</a><a href="#more">explore</a><a href="#contact">contact</a><a href="https://github.com/HyperHighlander" target="_blank" rel="noopener">github</a></nav>
-</div></header>
-
-<div class="wrap">
-  <div class="rail"><div class="rail-lit" id="lit"></div></div>
-  <section id="hero">
-    <div class="status"><span class="led"></span>Open to new roles</div>
-    <h1>Sreejan Dahal</h1>
-    <p class="pitch">I build the hardware, firmware and vision systems that let machines see and move.</p>
-    <p class="sub">Electrical and electronics engineer from Kathmandu University. Embedded systems, PCB design and industrial machine vision, from the board to the robot arm.</p>
-    <div class="btns"><a class="btn fill" href="#work">See selected work</a><a class="btn" href="#contact">Get in touch</a></div>
-
-    <figure class="chain" style="margin-left:0;margin-right:0">
-      <div class="scroll">
-      <svg viewBox="0 0 900 130" role="img" aria-label="Signal chain: 3D camera, YOLO-OBB model, RANSAC pose, TCP link, ELITE EC63 cobot">
-        <path id="line" class="wire" d="M0 65H900"/>
-        <g>
-          <rect class="box" x="0" y="30" width="148" height="70" rx="3"/><text class="t1" x="16" y="62">3D camera</text><text class="t2" x="16" y="82">depth + color</text>
-          <rect class="box" x="188" y="30" width="148" height="70" rx="3"/><text class="t1" x="204" y="62">YOLO-OBB</text><text class="t2" x="204" y="82">face + orientation</text>
-          <rect class="box" x="376" y="30" width="148" height="70" rx="3"/><text class="t1" x="392" y="62">RANSAC</text><text class="t2" x="392" y="82">3D pick pose</text>
-          <rect class="box" x="564" y="30" width="148" height="70" rx="3"/><text class="t1" x="580" y="62">TCP link</text><text class="t2" x="580" y="82">GPU server</text>
-          <rect class="box" x="752" y="30" width="148" height="70" rx="3"/><text class="t1" x="768" y="62">ELITE EC63</text><text class="t2" x="768" y="82">cobot picks</text>
-        </g>
-        <circle id="pulse" r="6" fill="#e3c26b"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#line"/></animateMotion></circle>
-      </svg>
+  <header class="stage">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="top">
+      <div class="lefty">
+        <div class="status" aria-hidden="true">
+          <span class="led5"></span><span class="w"></span><span class="res top-ic" data-n="1"></span>
+        </div>
+        <span class="ic static top-ic" data-n="4">Open to new roles</span>
       </div>
-      <figcaption><b>Heatsink sorting cell</b> (client project): the robot picks the highest uncovered part first.</figcaption>
-    </figure>
-  </section>
-
-  <section id="work">
-    <h2>Selected work</h2>
-    <p class="lede">Four builds I would show first. Each one gets its own write-up soon.</p>
-    <div class="grid">
-      <article class="card"><span class="award">Current highlight</span><div class="kind">Client project · Machine vision</div><h3>Robot heatsink sorter</h3><p>A 3D camera and a custom-trained YOLO model find each heatsink, its face and its stack height, so the ELITE EC63 cobot always picks the highest uncovered part first. I built the GPU inference server, the RANSAC pick-pose maths and the hand-eye calibration.</p><ul class="facts"><li>YOLO-OBB</li><li>3D camera</li><li>Mech-Vision</li><li>ELITE EC63</li></ul></article>
-            <article class="card"><div class="kind">Reverse engineering</div><h3>6-DOF arm driver board</h3><p>Traced an STM32-based driver board down to a full schematic. Next up is custom firmware written for the pin map I recovered.</p><ul class="facts"><li>STM32</li><li>Schematic extraction</li></ul></article>
-      <article class="card"><span class="award">Hult Prize KU, 1st runner-up</span><div class="kind">Environmental IoT</div><h3>BreatheBox</h3><p>An ESP-based air and water quality monitor on a custom PCB. Presented at the KUCAP conference and taken to the national Hult Prize.</p><ul class="facts"><li>ESP32</li><li>Custom PCB</li><li>Published paper</li></ul></article>
-      <article class="card"><div class="kind">Industrial vision</div><h3>2-axis 3D profiler</h3><p>Integrated a laser profiler with stepper motion for scanning, processed the data in MATLAB and built a PyQt GUI to run it and view results.</p><ul class="facts"><li>Point clouds</li><li>MATLAB</li><li>PyQt</li></ul></article>
+      <nav class="navs" aria-label="Main">
+        <button class="ic top-ic" data-n="3" data-open="work" aria-haspopup="dialog" type="button">Work</button>
+        <a class="ic top-ic" data-n="3" href="#profile">Profile</a>
+        <button class="ic top-ic" data-n="3" data-open="contact" aria-haspopup="dialog" type="button">Contact</button>
+        <a class="ic top-ic" data-n="2" href="https://github.com/HyperHighlander" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
-  </section>
 
-  <section id="toolbench">
-    <h2>On my bench</h2>
-    <p class="lede">What I reach for most days.</p>
-    <ul class="bench"><li>ESP32</li><li>STM32</li><li>KiCad</li><li>EasyEDA</li><li>VHDL / Xilinx FPGA</li><li>C / C++</li><li>Python</li><li>MATLAB</li><li>OpenCV</li><li>YOLO</li><li>CATIA / Onshape</li></ul>
-  </section>
-
-  <section id="more">
-    <h2>Explore more</h2>
-    <p class="lede">The front page is the short version. The details live here.</p>
-    <div class="header-pins">
-      <div class="pin"><i></i><h3>Projects</h3><p>Full write-ups, schematics and photos.</p><small>coming soon</small></div>
-      <div class="pin"><i></i><h3>Experience</h3><p>Crimson Tech, client work and education.</p><small>coming soon</small></div>
-      <div class="pin"><i></i><h3>Lab notes</h3><p>Debugging stories and design decisions.</p><small>coming soon</small></div>
-      <div class="pin"><i></i><h3>Ask my assistant</h3><p>A chatbot that answers recruiter questions.</p><small>coming soon</small></div>
+    <div class="mid">
+      <div class="chip" id="chip">
+        <h1>Sreejan Dahal</h1>
+        <p class="role">Electrical and electronics engineer</p>
+        <p>I build embedded hardware, firmware and machine vision systems, from custom ESP32 and STM32 boards to 3D cameras that guide robotic picking. I studied at Kathmandu University.</p>
+        <button class="chip-trigger" id="pulse" type="button" aria-label="Send a pulse through the board"></button>
+      </div>
+      <button class="ic side-ic" data-n="4" data-open="contact" aria-haspopup="dialog" type="button">Get in touch</button>
     </div>
-  </section>
 
-  <section id="contact">
-    <h2>Let’s talk</h2>
-    <p class="lede">Hiring for embedded, hardware or vision work? Email is the fastest way to reach me.</p>
-    <div class="contact"><a class="btn fill" href="mailto:hello@sreejandahal.com.np">hello@sreejandahal.com.np</a><a class="btn" href="tel:+9779813817315">+977 9813817315</a><a class="btn" href="https://github.com/HyperHighlander" target="_blank" rel="noopener">GitHub</a><button class="btn" id="copy" type="button">Copy email</button><span class="sr" id="copied" aria-live="polite"></span></div>
-  </section>
-</div>
-<footer>Hand-built with plain HTML, CSS and JS · <a href="https://github.com/HyperHighlander" target="_blank" rel="noopener">source on GitHub</a> · Kathmandu, Nepal · <span id="npt">NPT --:--:--</span></footer>
+    <div class="bots">
+      <button class="ic bot-ic" data-edge="t" data-n="3" data-open="work" aria-haspopup="dialog" type="button">Selected work</button>
+      <button class="ic bot-ic" data-edge="t" data-n="3" data-open="projects" aria-haspopup="dialog" type="button">Projects</button>
+      <button class="ic bot-ic" data-edge="t" data-n="3" data-open="skills" aria-haspopup="dialog" type="button">Skills</button>
+      <button class="ic bot-ic" data-edge="t" data-n="3" data-open="achievements" aria-haspopup="dialog" type="button">Achievements</button>
+    </div>
+  </header>
 
-<script src="js/main.js" defer></script>
+  <main class="profile" id="profile" aria-labelledby="profile-title">
+    <div class="profile-inner">
+      <h2 id="profile-title">Profile</h2>
+      <div class="profile-grid">
+        <section aria-labelledby="experience-title">
+          <h3 id="experience-title">Experience</h3>
+          <p><strong>Crimson Tech · Computer vision internship</strong></p>
+          <p>Integrated a 3D laser profiler SDK with stepper-driven motion to acquire scan data. Used OpenCV and processed point clouds and meshes stored in PLY files.</p>
+        </section>
+        <section aria-labelledby="education-title">
+          <h3 id="education-title">Education</h3>
+          <p><strong>B.E. in Electrical and Electronics Engineering</strong></p>
+          <p>Kathmandu University, Dhulikhel, Nepal. Coursework included digital circuit design, microprocessors, digital signal processing, and neural networks and fuzzy logic.</p>
+        </section>
+      </div>
+      <div class="btns">
+        <a class="btn" href="assets/sreejan-dahal-cv.pdf" download>Download CV (PDF)</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Kathmandu, Nepal</span>
+    <span id="npt"></span>
+    <a href="https://github.com/HyperHighlander" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <dialog class="pg" id="pg-work" aria-labelledby="work-title">
+    <form class="pg-actions" method="dialog">
+      <button class="x" type="submit" autofocus>Close</button>
+    </form>
+    <div class="pgin">
+      <h2 id="work-title">Selected work</h2>
+      <article>
+        <div class="k">Client project · Machine vision</div>
+        <h3>Robot heatsink sorter</h3>
+        <p>I trained a YOLO oriented-bounding-box model to identify each heatsink’s face and orientation. I combined those detections with 3D camera depth measurements to rank parts by stack height so the cobot could pick the highest uncovered part first.</p>
+        <p>I built a GPU inference server that connected over TCP to a single Python block in the client’s Mech-Vision project. The server calculated 3D pick poses using RANSAC plane fitting and sent them to an ELITE EC63 cobot. I calibrated the camera with the client and brought the sorter into operation.</p>
+        <p class="tg">YOLO-OBB · 3D camera · Mech-Vision · ELITE EC63</p>
+        <fieldset class="sorter-demo">
+          <legend>How the sorter picks a part</legend>
+          <p class="sorter-note">Choose a stage to see an animated walkthrough from depth scan to robot pick.</p>
+          <div class="sorter-steps">
+            <label><input class="sr" type="radio" name="sorter-stage" value="depth" checked><span>Depth scan</span></label>
+            <label><input class="sr" type="radio" name="sorter-stage" value="detect"><span>Detection</span></label>
+            <label><input class="sr" type="radio" name="sorter-stage" value="pose"><span>Pick pose</span></label>
+            <label><input class="sr" type="radio" name="sorter-stage" value="robot"><span>Robot handoff</span></label>
+          </div>
+          <svg class="sorter-diagram sorter-overhead" viewBox="0 0 400 190" role="img" aria-label="Overhead illustration of three heatsinks in the sorting tray">
+            <defs>
+              <g id="sorter-heatsink-top" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="-41" y="-24" width="82" height="48" rx="3" fill="#182c36"/>
+                <path d="M-33-16v32m11-32v32m11-32v32m11-32v32m11-32v32m11-32v32m11-32v32"/>
+              </g>
+            </defs>
+            <rect x="30" y="22" width="340" height="146" rx="10" fill="none" stroke="#627565"/>
+            <use href="#sorter-heatsink-top" class="sorter-part-low" transform="translate(99 108) rotate(-13)"/>
+            <use href="#sorter-heatsink-top" class="sorter-part-high" transform="translate(205 79) rotate(12)"/>
+            <use href="#sorter-heatsink-top" class="sorter-part-mid" transform="translate(307 119) rotate(-9)"/>
+            <g class="sorter-scan" stroke="#81e6c0">
+              <rect x="31" y="24" width="338" height="13" fill="#81e6c0" opacity=".16" stroke="none"/>
+              <path d="M31 37h338"/>
+            </g>
+            <g class="sorter-boxes" fill="none" stroke="#e3c26b" stroke-width="2" stroke-dasharray="5 4">
+              <rect x="-48" y="-31" width="96" height="62" rx="4" transform="translate(99 108) rotate(-13)"/>
+              <rect x="-48" y="-31" width="96" height="62" rx="4" transform="translate(205 79) rotate(12)"/>
+              <rect x="-48" y="-31" width="96" height="62" rx="4" transform="translate(307 119) rotate(-9)"/>
+            </g>
+            <g class="sorter-target" fill="none" stroke="#fff6c8" stroke-width="2">
+              <circle cx="205" cy="79" r="20"/>
+              <path d="M175 79h18m24 0h18m-30-30v18m0 24v18"/>
+              <path d="M210 74l34-29m-13 0h13v13" stroke="#81e6c0"/>
+            </g>
+          </svg>
+          <p class="sorter-detail sorter-depth">Depth measurements distinguish the height of each visible heatsink.</p>
+          <p class="sorter-detail sorter-detect">Rotated boxes locate the heatsinks and show their orientation in the tray.</p>
+          <p class="sorter-detail sorter-pose">The crosshair marks the selected pick point. The face angle helps set the gripper’s approach.</p>
+          <div class="sorter-detail sorter-robot">
+            <svg class="sorter-diagram sorter-side" viewBox="0 0 400 226" role="img" aria-label="Side view of a robot arm closing its gripper around a heatsink and lifting it off the table">
+              <path d="M47 202h306" stroke="#627565" stroke-width="2"/>
+              <path d="M59 216h282" stroke="#314842" stroke-width="2" stroke-dasharray="3 9"/>
+              <rect x="84" y="158" width="48" height="41" rx="7" fill="#182c36" stroke="#7086a4" stroke-width="2"/>
+              <rect x="70" y="188" width="76" height="14" rx="4" fill="#21384a" stroke="#7086a4" stroke-width="2"/>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="sorter-arm" d="M108 151L186 78L280 104" stroke="#234355" stroke-width="22"/>
+                <path class="sorter-arm" d="M108 151L186 78L280 104" stroke="#83a3b6" stroke-width="9"/>
+              </g>
+              <circle cx="108" cy="151" r="12" fill="#182c36" stroke="#83a3b6" stroke-width="2"/>
+              <circle class="sorter-elbow" cx="186" cy="78" r="9" fill="#182c36" stroke="#83a3b6" stroke-width="2"/>
+              <g class="sorter-gripper">
+                <circle cx="280" cy="104" r="9" fill="#182c36" stroke="#83a3b6" stroke-width="2"/>
+                <path d="M280 112v11" stroke="#83a3b6" stroke-width="5"/>
+                <rect x="246" y="120" width="68" height="12" rx="4" fill="#21384a" stroke="#83a3b6" stroke-width="2"/>
+                <path class="sorter-jaw-left" d="M253 132v16h3" fill="none" stroke="#b8cad4" stroke-width="4" stroke-linejoin="round"/>
+                <path class="sorter-jaw-right" d="M307 132v16h-3" fill="none" stroke="#b8cad4" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+              <g class="sorter-lift" fill="#e3c26b">
+                <rect x="265" y="193" width="30" height="9" rx="2"/>
+                <path d="M268 193v-12m6 12v-12m6 12v-12m6 12v-12m6 12v-12" fill="none" stroke="#e3c26b" stroke-width="2"/>
+              </g>
+            </svg>
+            <div class="sorter-pick-controls">
+              <p>The gripper closes on the heatsink and lifts it from the tray using the pick pose.</p>
+              <button class="btn sorter-replay" type="button" hidden>Replay pick</button>
+            </div>
+          </div>
+        </fieldset>
+      </article>
+      <article>
+        <div class="k">Reverse engineering</div>
+        <h3>6-DOF arm driver board</h3>
+        <p>I reconstructed the full schematic of an STM32-based driver board for a six-axis robotic arm and identified the pin assignments. Custom firmware is the next phase.</p>
+        <p class="tg">STM32 · Schematic extraction</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="Three reconstructed schematic traces leading from a row of pads to the STM32">
+          <rect class="sketch-device" x="31" y="15" width="238" height="78" rx="8"/>
+          <rect class="sketch-device" x="128" y="29" width="92" height="50" rx="5"/>
+          <text x="174" y="58" text-anchor="middle">STM32</text>
+          <path class="sketch-wiring" d="M62 34h28l12 8h26m-66 12h66m-66 20h28l12-8h26"/>
+          <path class="sketch-signal" pathLength="1" d="M62 34h28l12 8h26m-66 12h66m-66 20h28l12-8h26"/>
+          <circle cx="62" cy="34" r="3" fill="currentColor"/>
+          <circle cx="62" cy="54" r="3" fill="currentColor"/>
+          <circle cx="62" cy="74" r="3" fill="currentColor"/>
+        </svg>
+      </article>
+      <article>
+        <div class="k">Environmental IoT</div>
+        <h3>BreatheBox</h3>
+        <p>I worked on an ESP-based air and water quality monitor built around a custom PCB. BreatheBox placed first runner-up at the Hult Prize at Kathmandu University and competed at the national level in Nepal.</p>
+        <p class="tg">ESP32 · Custom PCB · Environmental monitoring</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="Illustrative air and water sensor readings rising on the BreatheBox monitor">
+          <rect class="sketch-device" x="68" y="14" width="164" height="80" rx="8"/>
+          <text x="91" y="45">Air</text><text x="91" y="72">Water</text>
+          <rect class="sketch-track" x="145" y="36" width="63" height="10" rx="4"/>
+          <rect class="sketch-track" x="145" y="63" width="63" height="10" rx="4"/>
+          <rect class="sketch-meter" x="145" y="36" width="49" height="10" rx="4"/>
+          <rect class="sketch-meter sketch-delay" x="145" y="63" width="32" height="10" rx="4"/>
+        </svg>
+      </article>
+      <article>
+        <div class="k">Industrial vision</div>
+        <h3>2-axis 3D profiler</h3>
+        <p>Integrated a 2-axis 3D laser profiler for scanning and data acquisition, processed the data in MATLAB and built a PyQt GUI to run the system and visualise results.</p>
+        <p class="tg">Point clouds · MATLAB · PyQt</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="A laser line sweeps across a stepped profile and collects sample points">
+          <path class="sketch-wiring" d="M47 23h206M47 91h206"/>
+          <path class="sketch-device" d="M64 90V73h44V55h75v13h51v22z"/>
+          <path class="sketch-signal" pathLength="1" d="M64 73h44V55h75v13h51"/>
+          <g class="sketch-scan-head">
+            <rect class="sketch-device" x="92" y="15" width="23" height="15" rx="3"/>
+            <path class="sketch-laser" d="M103 30v43"/>
+          </g>
+        </svg>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="pg" id="pg-projects" aria-labelledby="projects-title">
+    <form class="pg-actions" method="dialog">
+      <button class="x" type="submit" autofocus>Close</button>
+    </form>
+    <div class="pgin">
+      <h2 id="projects-title">Projects</h2>
+      <article>
+        <div class="k">Hardware from scratch</div>
+        <h3>LoRa remote controller</h3>
+        <p>I designed and built a LoRa remote with a two-layer PCB, battery management for a single 18650 cell, and a custom 3D-modelled enclosure.</p>
+        <p class="tg">KiCad · BMS · Enclosure design</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="The LoRa handheld remote sends a wireless signal to a receiver">
+          <rect class="sketch-device" x="48" y="32" width="45" height="60" rx="8"/>
+          <path class="sketch-wiring" d="M70 32V15m155 17V15"/>
+          <circle cx="70" cy="61" r="8" fill="currentColor"/>
+          <rect class="sketch-device" x="203" y="33" width="45" height="48" rx="5"/>
+          <path class="sketch-laser sketch-mark" d="M110 47q9 8 0 16m18-21q14 13 0 26m20-31q20 18 0 36"/>
+          <circle class="sketch-mark sketch-delay" cx="225" cy="58" r="4" fill="#81e6c0"/>
+        </svg>
+      </article>
+      <article>
+        <div class="k">Academic project</div>
+        <h3>Electronic voting system</h3>
+        <p>A secure one-person, one-vote system limited to authorised users.</p>
+        <p class="tg">Embedded · Security</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="A single ballot enters a voting terminal and a checkmark confirms it was accepted">
+          <path class="sketch-wiring" d="M81 57h74"/>
+          <rect class="sketch-ballot" x="154" y="43" width="22" height="28" rx="3" fill="currentColor"/>
+          <rect class="sketch-device" x="154" y="25" width="84" height="58" rx="7"/>
+          <path class="sketch-wiring" d="M163 45v24"/>
+          <path class="sketch-laser sketch-mark sketch-delay" d="m181 54 10 10 20-21"/>
+        </svg>
+      </article>
+      <article>
+        <div class="k">Academic project</div>
+        <h3>FPGA-based arrhythmia detection</h3>
+        <p>ECG signal processing and arrhythmia detection running on an FPGA.</p>
+        <p class="tg">VHDL · Xilinx</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="An illustrative ECG waveform feeds into an FPGA for signal processing">
+          <path class="sketch-wiring" d="M33 56h156"/>
+          <path class="sketch-signal" pathLength="1" d="M33 56h22l7-11 8 11h8l8-25 10 45 9-20h19l7-10 9 10h9l7-25 10 44 10-19h13"/>
+          <rect class="sketch-device" x="189" y="34" width="75" height="44" rx="5"/>
+          <text class="sketch-mark sketch-delay" x="226" y="60" text-anchor="middle">FPGA</text>
+        </svg>
+      </article>
+      <article>
+        <div class="k">Academic project</div>
+        <h3>Robotic arm, no microcontroller</h3>
+        <p>A robotic arm with motor control and automation sequencing built only from discrete ICs.</p>
+        <p class="tg">Digital logic · Motor control</p>
+        <svg class="project-sketch" viewBox="0 0 300 108" role="img" aria-label="A logic circuit sends a signal and the robotic arm pivots upward">
+          <rect class="sketch-device" x="32" y="44" width="75" height="38" rx="5"/>
+          <text x="69" y="67" text-anchor="middle">Logic</text>
+          <path class="sketch-signal" pathLength="1" d="M107 63h36l20 16h24"/>
+          <path class="sketch-device" d="M171 81h47v12h-47z"/>
+          <path class="sketch-arm" d="m190 81 18-38 30-17 15 8m-15-8 3-15"/>
+          <circle cx="190" cy="81" r="6" class="sketch-device"/>
+        </svg>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="pg" id="pg-skills" aria-labelledby="skills-title">
+    <form class="pg-actions" method="dialog">
+      <button class="x" type="submit" autofocus>Close</button>
+    </form>
+    <div class="pgin">
+      <h2 id="skills-title">Skills</h2>
+      <article>
+        <h3>Hardware and embedded</h3>
+        <p>ESP32, STM32, sensor interfacing, IoT, LoRa, 3D profilers and cameras, ELITE EC63 cobot and Mech-Vision integration</p>
+      </article>
+      <article>
+        <h3>FPGA and digital design</h3>
+        <p>VHDL, Xilinx FPGA-based system development</p>
+      </article>
+      <article>
+        <h3>Programming</h3>
+        <p>C, C++, Python, MATLAB</p>
+      </article>
+      <article>
+        <h3>Vision and AI</h3>
+        <p>OpenCV, YOLO-OBB training, 3D object detection and dimension estimation, hand-eye calibration, RANSAC plane fitting, robot coordinate handoff, point clouds and meshes</p>
+      </article>
+      <article>
+        <h3>Electronics and design</h3>
+        <p>PCB design in KiCad, EasyEDA and Proteus, schematic reverse engineering, and CAD modelling in CATIA and Onshape</p>
+      </article>
+      <article>
+        <h3>GUI and software</h3>
+        <p>PyQt</p>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="pg" id="pg-achievements" aria-labelledby="achievements-title">
+    <form class="pg-actions" method="dialog">
+      <button class="x" type="submit" autofocus>Close</button>
+    </form>
+    <div class="pgin">
+      <h2 id="achievements-title">Achievements</h2>
+      <article>
+        <div class="k">Research · KUCAP Conference</div>
+        <h3>Hyper-Local IoT-Based Portable Air Quality Monitoring Unit</h3>
+        <p>Presented a paper on portable IoT-based air quality monitoring at the KUCAP Conference.</p>
+      </article>
+      <article>
+        <div class="k">Competition · BreatheBox</div>
+        <h3>Hult Prize</h3>
+        <p>Placed first runner-up at Kathmandu University with BreatheBox, then competed at the Hult Prize national event in Nepal.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="pg" id="pg-contact" aria-labelledby="contact-title">
+    <form class="pg-actions" method="dialog">
+      <button class="x" type="submit" autofocus>Close</button>
+    </form>
+    <div class="pgin">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Hiring for embedded, hardware or vision work? Email is the fastest way to reach me.</p>
+      <div class="btns">
+        <a class="btn fill" href="mailto:hello@sreejandahal.com.np">hello@sreejandahal.com.np</a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn" href="tel:+9779813817315">+977 9813817315</a>
+        <a class="btn" href="https://github.com/HyperHighlander" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="assets/sreejan-dahal-cv.pdf" download>Download CV (PDF)</a>
+      </div>
+      <span class="sr" id="copied" role="status" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
